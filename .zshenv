@@ -5,7 +5,6 @@ unsetopt GLOBAL_RCS
 # environment
 export LC_ALL=ja_JP.UTF-8
 export DEVEL_PATH=$HOME/devel
-export EDITOR=vim
 export HOMEBREW_PATH=/opt/homebrew
 export HOMEBREW_NO_AUTO_UPDATE=1
 export HOMEBREW_NO_ENV_HINTS=1
@@ -54,7 +53,10 @@ manpath=(
 export PAGER=less
 export LESS='--LONG-PROMPT --RAW-CONTROL-CHARS --tabs=3'
 
-if whence code 2>&1 >/dev/null; then
+export EDITOR=vim
+if whence zed >/dev/null 2>&1 && test -f ${HOME}/.prefer-zed; then
+  EDITOR='zed --existing --wait'
+elif whence code >/dev/null 2>&1; then
   EDITOR='code --wait'
 fi
 
